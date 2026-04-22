@@ -1,0 +1,17 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+
+<div class="jumbotron position-relative">
+
+    <h1>ASP Mvc Project</h1>
+    <p class="lead">
+        Asp Mvc Project done using Sql Server as Backend.
+    </p>
+
+    <p>
+        @Html.ActionLink("Login", "userLogin_pageload", "UserLogin", null,
+             new { @class = "btn btn-primary" })
+    </p>
+
+</div>

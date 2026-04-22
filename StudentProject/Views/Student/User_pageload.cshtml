@@ -1,0 +1,65 @@
+﻿@model StudentProject.Models.InsertStudent
+@{
+    ViewBag.Title = "User_pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-primary text-white text-center rounded-top-4">
+            <h3 class="mb-0">STUDENT-REGISTRATION</h3>
+        </div>
+
+        <div class="card-body p-4">
+
+            @using (Html.BeginForm("InsertClick", "Student", FormMethod.Post))
+            {
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Name</label>
+                    @Html.TextBoxFor(m => m.name, new { @class = "form-control", placeholder = "Enter your name" })
+                    @Html.ValidationMessageFor(m => m.name, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Gender</label><br />
+                    <div class="form-check form-check-inline">
+                        @Html.RadioButtonFor(m => m.Gender, "Male", new { @class = "form-check-input" })
+                        <label class="form-check-label">Male</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        @Html.RadioButtonFor(m => m.Gender, "Female", new { @class = "form-check-input" })
+                        <label class="form-check-label">Female</label>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Phone Number</label>
+                    @Html.TextBoxFor(m => m.Phone, new { @class = "form-control", placeholder = "Enter phone number" })
+                    @Html.ValidationMessageFor(m => m.Phone, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Email</label>
+                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "Enter email" })
+                    @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Address</label>
+                    @Html.TextAreaFor(m => m.Address, new { @class = "form-control", rows = 3, placeholder = "Enter address" })
+                    @Html.ValidationMessageFor(m => m.Address, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="text-center mt-4">
+                    <input type="submit" value="Register" class="btn btn-primary px-4" />
+                </div>
+
+                <div class="text-center mt-3">
+                    <span class="text-success fw-semibold">
+                        @Html.DisplayFor(m => m.studentmessage)
+                    </span>
+                </div>
+            }
+        </div>
+    </div>
+</div>

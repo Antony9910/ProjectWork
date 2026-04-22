@@ -1,0 +1,11 @@
+﻿
+@{
+    ViewBag.Title = "UserHome";
+}
+
+<h2 class="bg-primary text-center">Welcome To User Home Page</h2>
+<div class="mt-4 text-center">
+    @Html.ActionLink("Register Student", "User_pageload", "Student",null,new { @class="btn btn-primary me-3"})
+    @Html.ActionLink("View Registerd Students", "Student_pageload", "ViewStudents", null, new { @class = "btn btn-primary me-3" })
+</div>
+

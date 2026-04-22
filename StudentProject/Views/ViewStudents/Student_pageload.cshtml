@@ -1,0 +1,74 @@
+﻿@model List<StudentProject.Models.ViewStudents>
+
+@{ ViewBag.Title = "Student List";
+                Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="container mt-5">
+
+
+    <div class="text-center mb-4">
+        <h2 class="fw-bold bg-primary">Registered Students</h2>
+    </div>
+
+    @using (Html.BeginForm("Student_pageload", "ViewStudents", FormMethod.Get))
+    {
+    <div class="row justify-content-center mb-4">
+    <div class="col-md-5">
+        <input type="text" name="searchName" class="form-control shadow-sm" placeholder="Search by name..." />
+    </div>
+    <div class="col-md-5">
+        <input type="text" name="searchPhone" class="form-control shadow-sm" placeholder="Search by Phone Number..." />
+    </div>
+    <div class="col-md-2">
+        <input type="submit" value="Search" class="btn btn-primary w-100" />
+    </div>
+    </div>
+    }
+    <br />
+    
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body">
+
+            @if (Model != null && Model.Any())
+            {
+      <div class="table-responsive">
+         <table class="table table-hover table-bordered align-middle text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Gender</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+    <tr>
+     <td>@item.student_id</td>
+    <td>@item.name</td>
+    <td>@item.Gender</td>
+    <td>@item.Phone</td>
+    <td>@item.Email</td>
+    <td>@item.Address</td>
+    </tr>
+    }
+        </tbody>
+    </table>
+    </div> 
+    }
+            else
+            {
+        <div class="text-center text-danger fw-semibold">
+                     No students data are found !
+        </div>            }
+        @*<div>
+            @Html.ActionLink("Back to Home Page", "UserHome","Student",null, new { @class = "btn btn-primary me-3" })
+        </div>*@
+
+        </div>
+    </div>
+
+</div>
